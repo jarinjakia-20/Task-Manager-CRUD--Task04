@@ -30,8 +30,8 @@ exports.register = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await db.query(
-        "INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)",
-        [username.trim(), email.trim(), hashedPassword]
+        "INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)",
+        [username.trim(), email.trim(), hashedPassword, 'user']
     );
 
     res.status(201).json({
