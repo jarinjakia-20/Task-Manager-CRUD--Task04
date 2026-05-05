@@ -7,16 +7,16 @@ const taskRoutes = require('./routes/taskRoutes');
 
 app.use(express.json());
 
-app.use('/auth', authRoutes);
-app.use('/tasks', taskRoutes); 
+app.use('/api/auth', authRoutes);
+app.use('/api/tasks', taskRoutes); 
 
 app.get('/', (req, res) => {
     res.json({ 
         message: 'Profile-Based Task Management API',
         status: 'Running',
         endpoints: {
-            auth: '/auth',
-            tasks: '/tasks'
+            auth: '/api/auth',
+            tasks: '/api/tasks'
         }
     });
 });

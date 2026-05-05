@@ -6,7 +6,7 @@ const taskController = require('../controllers/taskController');
 const { verifyToken } = require('../middleware/authMiddleware');
 
 router.post('/', verifyToken, taskController.createTask);
-router.get('/', verifyToken, taskController.getTasks);
+router.get('/', verifyToken, taskController.getMyTasks);
 router.put('/:id', verifyToken, taskController.updateTask);
 router.delete('/:id', verifyToken, taskController.deleteTask);
 
