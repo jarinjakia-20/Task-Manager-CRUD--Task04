@@ -3,18 +3,24 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 exports.register = async (req, res) => {
-    const { username, email, password } = req.body;
+    const { username, email, password, role } = req.body;
 
     if (!username || username.trim() === "") {
-    return res.status(400).json({ message: "Username is required" });
+    return res.status(400).json({ 
+        message: "Username is required" 
+    });
     }
 
     if (!email || email.trim() === "") {
-    return res.status(400).json({ message: "Email is required" });
+    return res.status(400).json({ 
+        message: "Email is required" 
+    });
     }
 
     if (!password || password.length < 6) {
-    return res.status(400).json({ message: "Password must be at least 6 characters" });
+    return res.status(400).json({ 
+        message: "Password must be at least 6 characters" 
+    });
     }
 
     try {
@@ -29,9 +35,11 @@ exports.register = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    const userRole = role === 'admin' ? 'admin' : 'user';
+
     await db.query(
         "INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)",
-        [username.trim(), email.trim(), hashedPassword, 'user']
+        [username.trim(), email.trim(), hashedPassword, userRole]
     );
 
     res.status(201).json({
